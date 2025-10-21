@@ -42,6 +42,7 @@ pip install -r requirements.txt
 
 # 5. Rodar o servidor local
 python manage.py runserver
+```
 
 ## 🧩 Observações
 Este projeto não é voltado para uso em produção.
