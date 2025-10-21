@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Login · DataDesk{% endblock %}
+{% block content %}
+<h1>Login</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Entrar</button>
+</form>
+<p><a href="{% url 'accounts:password_reset' %}">Esqueci minha senha</a> ·
+   <a href="{% url 'accounts:signup' %}">Criar conta</a></p>
+{% endblock %}

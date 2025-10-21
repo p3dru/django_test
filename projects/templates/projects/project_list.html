@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Meus Projetos · DataDesk{% endblock %}
+{% block content %}
+<h1>Meus Projetos</h1>
+<p><a href="{% url 'projects:project_create' %}">+ Novo projeto</a></p>
+<ul>
+  {% for p in object_list %}
+    <li>
+      <a href="{% url 'projects:project_detail' p.pk %}">{{ p.name }}</a>
+      <small>criado em {{ p.created_at|date:"d/m/Y H:i" }}</small>
+    </li>
+  {% empty %}
+    <li>Nenhum projeto ainda.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

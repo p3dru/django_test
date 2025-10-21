@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Relatório: {{ dataset.original_name }}{% endblock %}
+{% block content %}
+<h1>Relatório: {{ dataset.original_name }}</h1>
+
+{% if error %}
+  <p style="color:red;">Erro: {{ error }}</p>
+{% else %}
+  <h2>Prévia (20 primeiras linhas)</h2>
+  {{ preview_html|safe }}
+  <h2>Estatísticas</h2>
+  {{ stats_html|safe }}
+{% endif %}
+
+<p><a href="{{ dataset.project.get_absolute_url }}">Voltar ao projeto</a></p>
+{% endblock %}

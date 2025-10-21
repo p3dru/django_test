@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}{{ object.name }} · DataDesk{% endblock %}
+{% block content %}
+<h1>{{ object.name }}</h1>
+<p>{{ object.description|default:"(sem descrição)" }}</p>
+
+<p><a href="{% url 'projects:dataset_upload' object.pk %}">+ Enviar dataset</a></p>
+
+<h2>Datasets</h2>
+
+{% if object.datasets.exists %}
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>Arquivo</th>
+      <th>Enviado em</th>
+      <th>Notas</th>
+      <th>Status</th>
+      <th>Ações</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for d in object.datasets.all %}
+      <tr>
+        <td>{{ d.original_name }}</td>
+        <td>{{ d.uploaded_at|date:"d/m/Y H:i" }}</td>
+        <td>{{ d.notes|default:"—" }}</td>
+        <td>{{ d.get_status_display }}</td>
+        <td>
+          <a href="{{ d.file.url }}">Baixar</a> |
+          <a href="{% url 'projects:dataset_report' d.pk %}">Relatório</a> |
+          <a href="{% url 'projects:dataset_delete' d.pk %}">Excluir</a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nenhum dataset ainda.</p>
+{% endif %}
+{% endblock %}

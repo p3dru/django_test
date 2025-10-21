@@ -1,0 +1,15 @@
+.messages {
+    list-style: none;
+    padding: 0;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 8px;
+    margin: 8px 0;
+}
+
+.message.success { background-color: #c9f7c0; }
+.message.error { background-color: #f8d7da; }
+
+.linklike { background:none; border:0; padding:0; color:inherit; text-decoration:underline; cursor:pointer; }

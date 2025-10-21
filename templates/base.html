@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>{% block title %}DataDesk{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+</head>
+<body>
+  {% if messages %}
+  <ul>
+      {% for message in messages %}
+        <li style="color:
+          {% if message.tags == 'success' %}green{% elif message.tags == 'error' %}red{% else %}black{% endif %};
+        ">
+          {{ message }}
+        </li>
+      {% endfor %}
+  </ul>
+  {% endif %}
+
+  <header>
+    <nav>
+      <a href="{% url 'projects:project_list' %}">Projetos</a>
+      {% if user.is_authenticated %}
+        <a href="{% url 'accounts:password_change' %}">Trocar senha</a>
+
+        <form method="post" action="{% url 'accounts:logout' %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit" class="linklike">Sair</button>
+        </form>
+
+        <span>Olá, {{ user.username }}!</span>
+      {% else %}
+        <a href="{% url 'accounts:login' %}">Entrar</a>
+        <a href="{% url 'accounts:signup' %}">Criar conta</a>
+      {% endif %}
+    </nav>
+
+
+
+  </header>
+
+  <main>
+    {% if messages %}
+      <ul class="messages">
+        {% for m in messages %}
+          <li class="message {{ m.tags }}">
+            {% if m.tags == "success" %}✅{% endif %}
+            {% if m.tags == "error" %}❌{% endif %}
+            {{ m }}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
